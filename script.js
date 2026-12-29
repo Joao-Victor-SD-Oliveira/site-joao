@@ -55,6 +55,22 @@ botaoTema.addEventListener("click", () => {
   troca.finished.finally(() => raiz.classList.remove("trocando"));
 });
 
+/* ---------- Menu do celular ---------- */
+const botaoMenu = document.querySelector(".menu");
+
+function abrirMenu(aberto) {
+  botaoMenu.setAttribute("aria-expanded", aberto);
+  botaoMenu.setAttribute("aria-label", aberto ? "Fechar o menu" : "Abrir o menu");
+}
+botaoMenu.addEventListener("click", () => abrirMenu(botaoMenu.getAttribute("aria-expanded") === "false"));
+document.querySelector("nav").addEventListener("click", (e) => { if (e.target.closest("a")) abrirMenu(false); });
+document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".topo")) abrirMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || botaoMenu.getAttribute("aria-expanded") === "false") return;
+  abrirMenu(false);
+  botaoMenu.focus();
+});
+
 /* ---------- O que acompanha a rolagem: topo, menu e linhas de progresso ---------- */
 const topo = document.querySelector(".topo");
 const marcador = document.querySelector(".marcador");
@@ -72,7 +88,7 @@ function aoRolar() {
   topo.classList.toggle("rolou", scrollY > 8);
   progressos.forEach((e, i) => {
     const andou = (innerHeight * 0.64 - caixas[i].top) / caixas[i].height;
-    const p = Math.min(1, Math.max(0, andou)).toFixed(3);
+    const p = Math.min(1, Math.max(0, andou)).toFixed(estreito.matches ? 2 : 3);
     if (e.dataset.progresso !== p) e.style.setProperty("--p", (e.dataset.progresso = p)); // só grava quando muda
   });
   if (link === linkAtual) return;
@@ -223,7 +239,7 @@ async function conferir() {
 
 listar("planilha", notas(planilha));
 listar("xmls", notas(xmls));
-naTela(document.querySelector(".demo-listas")).then(() => pausa(anima ? 1300 : 0)).then(conferir);
+naTela(document.querySelector(".demo-listas")).then(() => pausa(anima ? Math.max(250, 1900 - performance.now()) : 0)).then(conferir);
 
 /* ---------- Projetos: o caminho dos dados em cada cartão ---------- */
 for (const fluxo of todos(".fluxo")) {
@@ -260,8 +276,11 @@ for (const fluxo of todos(".fluxo")) {
 /* ---------- Roadmap: um fio da fase até cada assunto ---------- */
 for (const fase of todos(".fase")) {
   const { ligar } = fiacao(fase);
+  let ordem = 0;
   for (const lado of todos(".lado", fase)) {
-    todos(".assunto", lado).forEach((assunto, i) => {
+    if (!estreito.matches) ordem = 0; // no celular é uma lista só, em sequência
+    todos(".assunto", lado).forEach((assunto) => {
+      const i = ordem++;
       const fio = ligar(fase.querySelector(".no"), assunto);
       for (const e of [assunto, fio]) e.style.setProperty("--i", i);
       assunto.addEventListener("pointerenter", () => fio.classList.add("ativo"));
