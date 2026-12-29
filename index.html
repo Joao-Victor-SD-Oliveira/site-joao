@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Victor Oliveira | Python, IA e automação</title>
+<meta name="description" content="Python, IA e automação aplicados à rotina fiscal e contábil. Projetos, experiência e roadmap de estudos de João Victor Oliveira.">
+<meta name="theme-color" content="#203d5c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="João Victor Oliveira | Python, IA e automação">
+<meta property="og:url" content="https://joao-victor-oliveira.vercel.app/">
+<meta property="og:image" content="https://joao-victor-oliveira.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joao-victor-oliveira.vercel.app/">
+<meta property="og:description" content="Projetos, experiência e roadmap de estudos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#conteudo" aria-label="João Oliveira, início">joão<br>oliveira</a>
+  <nav aria-label="Seções">
+    <a href="#projetos">Projetos</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="abertura">
+    <div class="retrato">
+      <img src="joao.jpg" width="460" height="460" alt="João Victor Oliveira, de camiseta branca, em frente a um fundo azul-marinho">
+      <p>Oi! Eu sou o</p>
+      <h1>João Victor Oliveira</h1>
+      <p class="suave">Python, IA e automação</p>
+    </div>
+
+    <div class="fala">
+      <p>Trabalho com rotina <strong>fiscal e contábil</strong> desde 2022.</p>
+      <p>Hoje uso <strong>Python com IA</strong> para automatizar conferências. Esta é uma versão simplificada de uma delas:</p>
+
+      <div class="demo" aria-labelledby="demo-titulo">
+        <div class="demo-topo">
+          <h2 id="demo-titulo">Planilha x XML das notas</h2>
+          <span>dados fictícios</span>
+        </div>
+        <div class="demo-listas">
+          <div><h3>Planilha</h3><ul id="planilha"></ul></div>
+          <div><h3>Pastas de XML</h3><ul id="xmls"></ul></div>
+        </div>
+        <p id="resultado" class="demo-resultado" role="status">Seis notas na planilha. Todas têm XML na pasta certa?</p>
+        <div class="demo-botoes">
+          <button id="conferir" type="button">Conferir</button>
+          <button id="outro" type="button" class="secundario">Outro lote</button>
+        </div>
+      </div>
+
+      <p class="suave">Também estou no <a href="https://github.com/Joao-Victor-SD-Oliveira">GitHub</a> e no <a href="https://www.linkedin.com/in/jota-v/">LinkedIn</a>.</p>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="titulo">
+      <h2>Projetos</h2>
+      <p>Projetos planejados. O código vai para o <a href="https://github.com/Joao-Victor-SD-Oliveira">meu GitHub</a>.</p>
+    </div>
+    <div class="projetos">
+      <article class="principal">
+        <h3><a href="https://github.com/Joao-Victor-SD-Oliveira/conferidor-nfe">conferidor-nfe</a></h3>
+        <p>API que compara os XML das notas fiscais com a planilha e explica cada divergência: nota ausente, a mais, duplicada, com valor diferente ou arquivo inválido.</p>
+        <p>As regras serão validadas em 35 cenários definidos antes do código.</p>
+        <p class="pilha">Python, FastAPI, PostgreSQL, pytest, Docker</p>
+      </article>
+      <article>
+        <h3><a href="https://github.com/Joao-Victor-SD-Oliveira/integrador-pedidos-pagamentos">integrador-pedidos-pagamentos</a></h3>
+        <p>Recebe eventos de uma loja fictícia por webhook, concilia pedido com pagamento e reprocessa falhas sem duplicar registros.</p>
+        <p class="pilha">Python, webhooks, PostgreSQL, Docker</p>
+      </article>
+      <article>
+        <h3><a href="https://github.com/Joao-Victor-SD-Oliveira/consulta-reforma-tributaria">consulta-reforma-tributaria</a></h3>
+        <p>Responde perguntas sobre a LC 214/2025 com o artigo citado e avisa quando a lei não traz a resposta.</p>
+        <p class="pilha">Python, RAG, pgvector, FastAPI</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="titulo">
+      <h2>Meu roadmap de estudos</h2>
+      <p>Da base de computação até IA aplicada.</p>
+    </div>
+    <ol class="roadmap">
+      <li class="atual">
+        <div class="etapa"><b>1</b> Ciência da computação <small>estou aqui, com o CS50x de Harvard</small></div>
+        <ul><li>C e memória</li><li>Algoritmos</li><li>Estruturas de dados</li></ul>
+        <ul><li>Python</li><li>SQL</li><li>Flask</li></ul>
+      </li>
+      <li>
+        <div class="etapa"><b>2</b> Engenharia de software</div>
+        <ul><li>Testes com pytest</li><li>APIs com FastAPI</li><li>PostgreSQL</li></ul>
+        <ul><li>Integração de sistemas</li><li>Docker</li><li>Git no dia a dia</li></ul>
+      </li>
+      <li>
+        <div class="etapa"><b>3</b> Dados e IA aplicada</div>
+        <ul><li>Estatística</li><li>Aprendizado de máquina</li></ul>
+        <ul><li>Extração com LLM</li><li>Avaliação de respostas</li></ul>
+      </li>
+      <li>
+        <div class="etapa"><b>4</b> IA em produção</div>
+        <ul><li>Monitoramento</li><li>Custo e latência</li></ul>
+        <ul><li>Revisão humana</li><li>Implantação com o cliente</li></ul>
+      </li>
+      <li>
+        <div class="etapa"><b>5</b> Especialização</div>
+        <ul><li>RAG</li><li>Engenharia de contexto</li></ul>
+        <ul><li>Agentes</li><li>MCP</li></ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <h2>Sobre mim</h2>
+    <p>Comecei em 2022 como assistente administrativo em um escritório de contabilidade. Passei pelo fechamento contábil e hoje cuido da rotina fiscal de cerca de 90 clientes.</p>
+    <p>Nas automações, eu defino as regras fiscais e testo; a IA escreve boa parte do código. Uso <strong>Claude Code</strong> e <strong>Codex</strong> no dia a dia.</p>
+    <p>Moro em São Paulo e estudo <strong>Análise e Desenvolvimento de Sistemas</strong> na São Judas, com formatura em junho de 2027.</p>
+  </section>
+
+  <section id="experiencia">
+    <h2>Minha experiência</h2>
+    <ol class="linha">
+      <li>
+        <div class="onde"><b>Siet Consultoria Empresarial</b><span>jun/2026 até hoje</span></div>
+        <div>
+          <h3>Assistente de Contabilidade</h3>
+          <ul>
+            <li>Criei com IA um script em Python que compara a planilha do cliente com os XML das notas fiscais e aponta notas ausentes, a mais ou salvas na pasta errada.</li>
+            <li>Criei outro para o diferencial de alíquota do ICMS (DIFAL), que era conferido à mão: ele extrai os valores dos XML e compara com o sistema do escritório.</li>
+            <li>Recomendei o Nibo, sistema de gestão financeira, fiz a configuração e treinei a equipe.</li>
+            <li>Cuido da rotina fiscal de clientes do Simples Nacional, Lucro Presumido e Lucro Real, da apuração à entrega de SPED e DCTF Web.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="onde"><b>Gol Contabilidade</b><span>mar/2025 a out/2026</span></div>
+        <div>
+          <h3>Freelancer, remoto</h3>
+          <ul>
+            <li>Fiz o fechamento contábil de empresas do Simples Nacional no Sistema Domínio.</li>
+            <li>Preparei EFD-Reinf, cálculos de distribuição de lucros e declarações de IRPF.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="onde"><b>Gol Contabilidade</b><span>ago/2022 a dez/2024</span></div>
+        <div>
+          <h3>Assistente Administrativo</h3>
+          <ul>
+            <li>Fiz a escrita fiscal e contábil no Sistema Domínio e conferi documentos fiscais dos clientes.</li>
+            <li>Controlei prazos internos e cuidei da troca de informações e do atendimento direto aos clientes.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer id="contato">
+  <h2>Fale comigo</h2>
+  <p><a href="mailto:joaoofficial@icloud.com">joaoofficial@icloud.com</a></p>
+  <p><a href="https://www.linkedin.com/in/jota-v/">LinkedIn</a> <a href="https://github.com/Joao-Victor-SD-Oliveira">GitHub</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

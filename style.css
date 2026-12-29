@@ -1,0 +1,136 @@
+:root {
+  --marinho: #203d5c;
+  --texto: #2b3f55;
+  --suave: #5a6b7d;
+  --linha: #d5dde6;
+  --fundo-claro: #f3f6f9;
+  --areia: #e3c08a;
+  --bronze: #855414;
+  --erro: #a32f2f;
+  --certo: #2c6a4a;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { background: #fff; color: var(--texto); font: 400 1rem/1.7 "IBM Plex Mono", ui-monospace, monospace; }
+h1, h2, h3 { color: var(--marinho); line-height: 1.3; text-wrap: balance; font-weight: 600; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.05rem; }
+ul, ol { list-style: none; padding: 0; }
+strong { color: var(--bronze); font-weight: 600; }
+a { color: var(--bronze); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--marinho); outline-offset: 3px; border-radius: 4px; }
+.suave { color: var(--suave); }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; z-index: 3; background: #fff; padding: .5rem 1rem; }
+
+.topo { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: .8rem 1.25rem; background: #fff; }
+.marca { font: 800 1.2rem/.95 Onest, sans-serif; letter-spacing: -.03em; color: var(--marinho); text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { color: var(--texto); font-size: .875rem; text-decoration: none; padding: .5rem 0; }
+nav a:hover { text-decoration: underline; }
+
+main > section, footer { max-width: 72rem; margin: 0 auto; padding: 3.5rem 1.25rem; }
+.titulo { text-align: center; margin-bottom: 2rem; }
+.titulo p { color: var(--suave); }
+
+.abertura { min-height: calc(100svh - 4.5rem); display: grid; grid-template-columns: 19rem minmax(0, 34rem); gap: 5rem; align-items: center; justify-content: center; }
+.retrato { text-align: center; }
+.retrato img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.4rem; margin-bottom: 1.25rem; box-shadow: 0 14px 30px -16px rgb(32 61 92 / .55); }
+h1 { font-size: 1.55rem; font-weight: 500; }
+.fala { display: grid; gap: 1.1rem; }
+
+.demo { border: 1px solid var(--linha); border-radius: 1.1rem; padding: 1.1rem 1.25rem; }
+.demo-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+.demo h2 { font-size: 1rem; }
+.demo-topo span { font-size: .8rem; color: var(--suave); }
+.demo-listas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .8rem 0; }
+.demo h3 { font-size: .8rem; font-weight: 500; color: var(--suave); margin-bottom: .3rem; }
+.demo li { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; line-height: 1.3; padding: .35rem .55rem; border-radius: .4rem; margin-bottom: .25rem; background: var(--fundo-claro); font-variant-numeric: tabular-nums; transition: background-color .25s, color .25s; }
+.demo li.ok { background: #e6f1eb; color: var(--certo); }
+.demo li.erro { background: #fae9e7; color: var(--erro); font-weight: 600; }
+.demo-resultado { font-size: .85rem; line-height: 1.55; min-height: 4.7em; }
+.demo-botoes { display: flex; gap: .6rem; margin-top: .6rem; }
+button { font: inherit; font-size: .9rem; font-weight: 500; min-height: 2.75rem; padding: 0 1.2rem; border-radius: .6rem; border: 1px solid var(--marinho); background: var(--marinho); color: #fff; cursor: pointer; }
+button:hover { background: #162c44; }
+button.secundario { background: #fff; color: var(--marinho); }
+button.secundario:hover { background: var(--fundo-claro); }
+
+.projetos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; }
+.projetos article { border: 1px solid var(--linha); border-radius: 1.1rem; padding: 1.5rem; display: flex; flex-direction: column; gap: .7rem; }
+.projetos p { font-size: .9rem; }
+.projetos h3 a { color: inherit; overflow-wrap: anywhere; }
+.pilha { margin-top: auto; color: var(--suave); }
+.projetos .principal { grid-row: span 2; background: var(--marinho); border-color: var(--marinho); padding: 2.25rem; justify-content: flex-end; }
+.principal h3 { color: #fff; font-size: 1.6rem; }
+.principal p { color: #e4ebf2; font-size: 1rem; max-width: 38rem; }
+.projetos .principal .pilha { color: var(--areia); margin-top: .5rem; }
+.principal :focus-visible { outline-color: var(--areia); }
+
+.roadmap { position: relative; border: 1px solid var(--linha); border-radius: 1.1rem; padding: 2.5rem 2rem; display: grid; gap: 2.5rem; }
+.roadmap::before { content: ""; position: absolute; left: 50%; top: 2.5rem; bottom: 2.5rem; border-left: 1px solid var(--linha); }
+.roadmap > li { position: relative; display: grid; grid-template-columns: 1fr 17rem 1fr; gap: 2rem; align-items: center; }
+.etapa { grid-column: 2; grid-row: 1; background: #fff; border: 1px solid var(--marinho); border-radius: .6rem; padding: .7rem 1rem; text-align: center; color: var(--marinho); font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.etapa small { display: block; font-size: .8rem; font-weight: 400; }
+.atual .etapa { background: var(--marinho); color: #fff; }
+.roadmap ul { display: grid; gap: .5rem; grid-row: 1; }
+.roadmap ul:last-child { grid-column: 3; }
+.roadmap ul li { position: relative; border: 1px solid var(--linha); border-radius: .4rem; padding: .45rem .9rem; font-size: .88rem; }
+.roadmap ul li::after { content: ""; position: absolute; top: 50%; width: 1rem; border-top: 1px solid var(--linha); left: 100%; }
+.roadmap ul:last-child li::after { left: auto; right: 100%; }
+.roadmap ul { position: relative; }
+.roadmap ul::after { content: ""; position: absolute; top: 1.27rem; bottom: 1.27rem; left: calc(100% + 1rem); border-left: 1px solid var(--linha); }
+.roadmap ul:last-child::after { left: auto; right: calc(100% + 1rem); }
+.etapa { position: relative; }
+.etapa::before, .etapa::after { content: ""; position: absolute; top: 50%; width: 1rem; border-top: 1px solid var(--linha); right: 100%; }
+.etapa::after { right: auto; left: 100%; }
+
+.sobre h2, #experiencia > h2 { margin-bottom: 1.5rem; }
+.sobre p { max-width: 46rem; margin-bottom: 1.1rem; }
+
+.linha > li { display: grid; grid-template-columns: 14rem 1fr; }
+.linha > li > div:last-child { position: relative; border-left: 2px solid var(--linha); padding: 0 0 2.75rem 2rem; }
+.linha > li:last-child > div:last-child { padding-bottom: 0; }
+.linha > li > div:last-child::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--areia); }
+.onde { text-align: right; padding-right: 2rem; line-height: 1.45; }
+.onde b { display: block; color: var(--marinho); font-weight: 600; }
+.onde span { font-size: .85rem; color: var(--suave); }
+.linha ul { margin-top: .6rem; display: grid; gap: .55rem; }
+.linha ul li { font-size: .92rem; padding-left: 1.2rem; position: relative; max-width: 48rem; }
+.linha ul li::before { content: "•"; position: absolute; left: 0; color: var(--bronze); }
+
+footer { text-align: center; padding-bottom: 5rem; }
+footer p { margin-top: .6rem; }
+footer p a { display: inline-block; padding: .3rem .5rem; }
+
+@media (max-width: 900px) {
+  .abertura { grid-template-columns: minmax(0, 34rem); gap: 2.5rem; padding-top: 1.5rem; }
+  .retrato img { width: 15rem; margin-inline: auto; margin-bottom: 1.25rem; }
+  .projetos { grid-template-columns: 1fr; }
+  .projetos .principal { padding: 1.5rem; }
+  .principal h3 { font-size: 1.3rem; }
+  .roadmap { padding: 1.5rem 1rem; }
+  .roadmap::before { display: none; }
+  .roadmap > li { grid-template-columns: 1fr 1fr; gap: .5rem; align-items: start; }
+  .etapa { grid-column: 1 / -1; }
+  .roadmap ul, .roadmap ul:last-child { grid-row: 2; grid-column: auto; }
+  .roadmap ul li { padding-inline: .6rem; font-size: .82rem; line-height: 1.4; }
+  .roadmap ul li::after, .roadmap ul::after, .etapa::before, .etapa::after { display: none; }
+  .linha > li { grid-template-columns: 1fr; }
+  .onde { text-align: left; padding: 0 0 .5rem; }
+  .linha > li > div:last-child { padding-left: 1.25rem; }
+}
+@media (max-width: 560px) {
+  nav { gap: .9rem; }
+  nav a { font-size: .78rem; }
+  nav a[href="#contato"] { display: none; }
+  .demo { padding: 1rem .8rem; }
+  .demo-listas { gap: .6rem; }
+  .demo li { padding-inline: .4rem; font-size: .8rem; }
+  main > section, footer { padding-block: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
