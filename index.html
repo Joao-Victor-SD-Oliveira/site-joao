@@ -5,25 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Victor Oliveira | Python, IA e automação</title>
 <meta name="description" content="Python, IA e automação aplicados à rotina fiscal e contábil. Projetos, experiência e roadmap de estudos de João Victor Oliveira.">
-<meta name="theme-color" content="#203d5c">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="João Victor Oliveira | Python, IA e automação">
+<meta property="og:description" content="Projetos, experiência e roadmap de estudos.">
 <meta property="og:url" content="https://joao-victor-oliveira.vercel.app/">
 <meta property="og:image" content="https://joao-victor-oliveira.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://joao-victor-oliveira.vercel.app/">
-<meta property="og:description" content="Projetos, experiência e roadmap de estudos.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+// Roda antes de a página aparecer, para o tema e a saudação já nascerem certos.
+// Para ver outra hora do dia, acrescente ?hora=8, ?hora=15 ou ?hora=21 ao endereço.
+(function () {
+  var raiz = document.documentElement, agora = new Date();
+  var pedida = new URLSearchParams(location.search).get("hora");
+  var hora = pedida ? Number(pedida) || 0 : agora.getHours() + agora.getMinutes() / 60;
+  var temSol = hora >= 5 && hora < 18;
+  raiz.dataset.periodo = !temSol ? "noite" : hora < 12 ? "dia" : "tarde";
+  // Onde o sol (5h às 18h) ou a lua (18h às 5h) está no céu: 0 é o começo, 1 é o fim.
+  raiz.style.setProperty("--ceu", temSol ? (hora - 5) / 13 : ((hora + 6) % 24) / 11);
+  // O site abre no claro. Quem escolher o escuro continua nele na próxima visita.
+  raiz.dataset.tema = "claro";
+  try { if (localStorage.getItem("tema") === "escuro") raiz.dataset.tema = "escuro"; } catch (e) {}
+  raiz.classList.add("js");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("anima");
+  // Se o script principal não carregar, mostra tudo sem animação.
+  setTimeout(function () { if (!window.pronto) raiz.classList.remove("js", "anima"); }, 4000);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@400;500;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="regras.js" defer></script>
+<script src="script.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Ícones do roadmap -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-logica" viewBox="0 0 24 24"><path d="M12 3l5 4-5 4-5-4zM12 11v4M6 21v-3h12v3M12 15v3"/></symbol>
+  <symbol id="i-memoria" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+  <symbol id="i-ordem" viewBox="0 0 24 24"><path d="M5 20v-5M10 20v-9M15 20V8M20 20V4"/></symbol>
+  <symbol id="i-arvore" viewBox="0 0 24 24"><path d="M12 7v4M6 17v-3h12v3M12 11v3M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4z"/></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-banco" viewBox="0 0 24 24"><path d="M4 6c0-4 16-4 16 0s-16 4-16 0zM4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></symbol>
+  <symbol id="i-janela" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01"/></symbol>
+  <symbol id="i-frasco" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.5 1.5 0 0 0 1.300 2h13.400A1.500 1.500 0 0 0 20 19L14 9V3M7.500 14h9"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path d="M6 8v8M18 8c0 5-12 3-12 8M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+  <symbol id="i-camadas" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-visto" viewBox="0 0 24 24"><path d="M9 11l3 3 8-9M20 12v8H4V4h11"/></symbol>
+  <symbol id="i-api" viewBox="0 0 24 24"><path d="M8 12h8M4 8v8h4V8zM16 8v8h4V8zM2 12h2M20 12h2"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16M7 16l4-5 3 3 5-7"/></symbol>
+  <symbol id="i-rede" viewBox="0 0 24 24"><path d="M7 6l10 6M7 18l10-6M7 6v12M5 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+  <symbol id="i-balao" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-5 4v-4H4zM8 9h8M8 12h5"/></symbol>
+  <symbol id="i-ficha" viewBox="0 0 24 24"><path d="M4 8h5v8H4zM11 8h3v8h-3zM16 8h4v8h-4z"/></symbol>
+  <symbol id="i-chaves" viewBox="0 0 24 24"><path d="M9 4c-4 0-1 7-5 8 4 1 1 8 5 8M15 4c4 0 1 7 5 8-4 1-1 8-5 8"/></symbol>
+  <symbol id="i-alvo" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h.01"/></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-8 16-8 16 0"/></symbol>
+  <symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1A3.500 3.500 0 0 1 17 18M12 20v-8M9 15l3-3 3 3"/></symbol>
+  <symbol id="i-aperto" viewBox="0 0 24 24"><path d="M3 7h7v7H3zM14 10h7v7h-7zM10 10h4M10 14h4"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L21 21"/></symbol>
+  <symbol id="i-pontos" viewBox="0 0 24 24"><path d="M4 4v16h16M4 20L17 7M11 7h6v6"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-robo" viewBox="0 0 24 24"><path d="M5 8h14v11H5zM12 4v4M9 13h.01M15 13h.01M2 12v4M22 12v4"/></symbol>
+  <symbol id="i-tomada" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 9-12h-7z"/></symbol>
+</svg>
 
 <header class="topo">
   <a class="marca" href="#conteudo" aria-label="João Oliveira, início">joão<br>oliveira</a>
@@ -32,36 +88,44 @@
     <a href="#roadmap">Roadmap</a>
     <a href="#experiencia">Experiência</a>
     <a href="#contato">Contato</a>
+    <span class="marcador" aria-hidden="true"></span>
   </nav>
+  <button class="tema" type="button" aria-label="Mudar para o modo escuro">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <mask id="recorte"><rect width="24" height="24" fill="#fff"/><circle class="corte" cx="12" cy="12" r="4.1" fill="#000"/></mask>
+      <circle class="astro" cx="12" cy="12" r="4.6" fill="currentColor" mask="url(#recorte)"/>
+      <path class="raios" d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
 </header>
 
 <main id="conteudo">
   <section class="abertura">
     <div class="retrato">
-      <img src="joao.jpg" width="460" height="460" alt="João Victor Oliveira, de camiseta branca, em frente a um fundo azul-marinho">
-      <p>Oi! Eu sou o</p>
-      <h1>João Victor Oliveira</h1>
-      <p class="suave">Python, IA e automação</p>
+      <div class="ceu" aria-hidden="true"></div>
+      <div class="moldura">
+        <img src="joao.jpg" width="460" height="460" alt="João Victor Oliveira, de camiseta branca, em frente a um fundo azul-marinho">
+      </div>
+      <p class="saudacao"><span id="ola">Oi!</span> Eu sou o</p>
+      <h1><span>João Victor Oliveira</span></h1>
+      <p class="suave papel">Python, IA e automação</p>
     </div>
 
     <div class="fala">
-      <p>Trabalho com rotina <strong>fiscal e contábil</strong> desde 2022.</p>
-      <p>Hoje uso <strong>Python com IA</strong> para automatizar conferências. Esta é uma versão simplificada de uma delas:</p>
+      <p class="chamada">Trabalho com rotina <strong>fiscal e contábil</strong> desde 2022 e uso <strong>Python com IA</strong> para automatizar processos.</p>
+      <p>Esta é uma versão simplificada de um deles:</p>
 
-      <div class="demo" aria-labelledby="demo-titulo">
+      <div class="demo" id="demo">
         <div class="demo-topo">
-          <h2 id="demo-titulo">Planilha x XML das notas</h2>
+          <h2>Planilha x XML das notas</h2>
           <span>dados fictícios</span>
         </div>
         <div class="demo-listas">
+          <svg class="fios" aria-hidden="true"></svg>
           <div><h3>Planilha</h3><ul id="planilha"></ul></div>
           <div><h3>Pastas de XML</h3><ul id="xmls"></ul></div>
         </div>
-        <p id="resultado" class="demo-resultado" role="status">Seis notas na planilha. Todas têm XML na pasta certa?</p>
-        <div class="demo-botoes">
-          <button id="conferir" type="button">Conferir</button>
-          <button id="outro" type="button" class="secundario">Outro lote</button>
-        </div>
+        <p id="resultado" class="demo-resultado" role="status"></p>
       </div>
 
       <p class="suave">Também estou no <a href="https://github.com/Joao-Victor-SD-Oliveira">GitHub</a> e no <a href="https://www.linkedin.com/in/jota-v/">LinkedIn</a>.</p>
@@ -69,89 +133,165 @@
   </section>
 
   <section id="projetos">
-    <div class="titulo">
+    <div class="titulo ver">
       <h2>Projetos</h2>
-      <p>Projetos planejados. O código vai para o <a href="https://github.com/Joao-Victor-SD-Oliveira">meu GitHub</a>.</p>
     </div>
     <div class="projetos">
-      <article class="principal">
+      <article class="cartao principal ver">
+        <div class="fluxo" aria-hidden="true" data-caminhos="xml+planilha>regras>confere; xml+planilha>regras>ausente; xml+planilha>regras>mais; xml+planilha>regras>duplicada; xml+planilha>regras>valor; xml+planilha>regras>invalido">
+          <svg class="fios"></svg>
+          <div><span data-no="xml">XML</span><span data-no="planilha">planilha</span></div>
+          <div><span data-no="regras">regras</span></div>
+          <div><span data-no="confere" class="bom">confere</span><span data-no="ausente">ausente</span><span data-no="mais">a mais</span><span data-no="duplicada">duplicada</span><span data-no="valor">outro valor</span><span data-no="invalido">inválido</span></div>
+        </div>
         <h3><a href="https://github.com/Joao-Victor-SD-Oliveira/conferidor-nfe">conferidor-nfe</a></h3>
-        <p>API que compara os XML das notas fiscais com a planilha e explica cada divergência: nota ausente, a mais, duplicada, com valor diferente ou arquivo inválido.</p>
-        <p>As regras serão validadas em 35 cenários definidos antes do código.</p>
+        <p>API para comparar os XML das notas fiscais com a planilha e explicar cada divergência: nota ausente, a mais, duplicada, com outro valor ou inválida.</p>
         <p class="pilha">Python, FastAPI, PostgreSQL, pytest, Docker</p>
       </article>
-      <article>
+      <article class="cartao ver">
+        <div class="fluxo" aria-hidden="true" data-caminhos="pedido+pagamento>concilia>registrado; repetido>concilia>ignorado">
+          <svg class="fios"></svg>
+          <div><span data-no="pedido">pedido</span><span data-no="pagamento">pagamento</span><span data-no="repetido">repetido</span></div>
+          <div><span data-no="concilia">concilia</span></div>
+          <div><span data-no="registrado" class="bom">registrado</span><span data-no="ignorado">ignorado</span></div>
+        </div>
         <h3><a href="https://github.com/Joao-Victor-SD-Oliveira/integrador-pedidos-pagamentos">integrador-pedidos-pagamentos</a></h3>
-        <p>Recebe eventos de uma loja fictícia por webhook, concilia pedido com pagamento e reprocessa falhas sem duplicar registros.</p>
+        <p>Integração por webhook para conciliar pedidos com pagamentos e reprocessar falhas sem duplicar registros.</p>
         <p class="pilha">Python, webhooks, PostgreSQL, Docker</p>
       </article>
-      <article>
+      <article class="cartao ver">
+        <div class="fluxo" aria-hidden="true" data-caminhos="pergunta>busca>artigo; pergunta>busca>nada">
+          <svg class="fios"></svg>
+          <div><span data-no="pergunta">pergunta</span></div>
+          <div><span data-no="busca">busca</span></div>
+          <div><span data-no="artigo" class="bom">com artigo</span><span data-no="nada">não consta</span></div>
+        </div>
         <h3><a href="https://github.com/Joao-Victor-SD-Oliveira/consulta-reforma-tributaria">consulta-reforma-tributaria</a></h3>
-        <p>Responde perguntas sobre a LC 214/2025 com o artigo citado e avisa quando a lei não traz a resposta.</p>
+        <p>Perguntas e respostas sobre a LC 214/2025, com o artigo citado e aviso quando a lei não traz a resposta.</p>
         <p class="pilha">Python, RAG, pgvector, FastAPI</p>
       </article>
     </div>
   </section>
 
   <section id="roadmap">
-    <div class="titulo">
+    <div class="titulo ver">
       <h2>Meu roadmap de estudos</h2>
-      <p>Da base de computação até IA aplicada.</p>
+      <p>Da base de computação até agentes de IA.</p>
     </div>
-    <ol class="roadmap">
-      <li class="atual">
-        <div class="etapa"><b>1</b> Ciência da computação <small>estou aqui, com o CS50x de Harvard</small></div>
-        <ul><li>C e memória</li><li>Algoritmos</li><li>Estruturas de dados</li></ul>
-        <ul><li>Python</li><li>SQL</li><li>Flask</li></ul>
-      </li>
-      <li>
-        <div class="etapa"><b>2</b> Engenharia de software</div>
-        <ul><li>Testes com pytest</li><li>APIs com FastAPI</li><li>PostgreSQL</li></ul>
-        <ul><li>Integração de sistemas</li><li>Docker</li><li>Git no dia a dia</li></ul>
-      </li>
-      <li>
-        <div class="etapa"><b>3</b> Dados e IA aplicada</div>
-        <ul><li>Estatística</li><li>Aprendizado de máquina</li></ul>
-        <ul><li>Extração com LLM</li><li>Avaliação de respostas</li></ul>
-      </li>
-      <li>
-        <div class="etapa"><b>4</b> IA em produção</div>
-        <ul><li>Monitoramento</li><li>Custo e latência</li></ul>
-        <ul><li>Revisão humana</li><li>Implantação com o cliente</li></ul>
-      </li>
-      <li>
-        <div class="etapa"><b>5</b> Especialização</div>
-        <ul><li>RAG</li><li>Engenharia de contexto</li></ul>
-        <ul><li>Agentes</li><li>MCP</li></ul>
-      </li>
-    </ol>
+    <div class="trilha">
+      <div class="linha" data-progresso aria-hidden="true"></div>
+      <ol>
+        <li class="fase" style="--h: 250; --n: 4">
+          <svg class="fios" aria-hidden="true"></svg>
+          <div class="no"><span class="num">01</span><h3>Ciência da computação</h3></div>
+          <ul class="lado esquerda">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logica"/></svg>Lógica de programação</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-memoria"/></svg>C e memória</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ordem"/></svg>Algoritmos</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arvore"/></svg>Estruturas de dados</li>
+          </ul>
+          <ul class="lado direita">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-codigo"/></svg>Python</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-banco"/></svg>SQL</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-janela"/></svg>HTML, CSS e JavaScript</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-frasco"/></svg>Flask</li>
+          </ul>
+        </li>
+        <li class="fase" style="--h: 195; --n: 3">
+          <svg class="fios" aria-hidden="true"></svg>
+          <div class="no"><span class="num">02</span><h3>Engenharia de software</h3></div>
+          <ul class="lado esquerda">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-git"/></svg>Terminal e Git</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camadas"/></svg>Python além do básico</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-visto"/></svg>Testes com pytest</li>
+          </ul>
+          <ul class="lado direita">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-banco"/></svg>PostgreSQL</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-api"/></svg>APIs com FastAPI</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-caixa"/></svg>Docker</li>
+          </ul>
+        </li>
+        <li class="fase" style="--h: 155; --n: 3">
+          <svg class="fios" aria-hidden="true"></svg>
+          <div class="no"><span class="num">03</span><h3>Dados e IA aplicada</h3></div>
+          <ul class="lado esquerda">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grafico"/></svg>Estatística e vetores</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rede"/></svg>Aprendizado de máquina</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-balao"/></svg>Como um LLM funciona</li>
+          </ul>
+          <ul class="lado direita">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ficha"/></svg>Tokens e contexto</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chaves"/></svg>Saída estruturada</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alvo"/></svg>Avaliação de respostas</li>
+          </ul>
+        </li>
+        <li class="fase" style="--h: 75; --n: 3; --recuo: 0.5">
+          <svg class="fios" aria-hidden="true"></svg>
+          <div class="no"><span class="num">04</span><h3>IA em produção</h3></div>
+          <ul class="lado esquerda">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pulso"/></svg>Logs e rastreamento</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-escudo"/></svg>Segurança com LLM</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pessoa"/></svg>Permissões e revisão humana</li>
+          </ul>
+          <ul class="lado direita">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nuvem"/></svg>Publicação</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-aperto"/></svg>Implantação com o cliente</li>
+          </ul>
+        </li>
+        <li class="fase" style="--h: 20; --n: 3">
+          <svg class="fios" aria-hidden="true"></svg>
+          <div class="no"><span class="num">05</span><h3>Agentes e contexto</h3></div>
+          <ul class="lado esquerda">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-busca"/></svg>RAG</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pontos"/></svg>Busca vetorial</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-funil"/></svg>Engenharia de contexto</li>
+          </ul>
+          <ul class="lado direita">
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-robo"/></svg>Agentes</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tomada"/></svg>MCP</li>
+            <li class="assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-raio"/></svg>Skills e subagentes</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <section id="sobre" class="sobre">
-    <h2>Sobre mim</h2>
-    <p>Comecei em 2022 como assistente administrativo em um escritório de contabilidade. Passei pelo fechamento contábil e hoje cuido da rotina fiscal de cerca de 90 clientes.</p>
-    <p>Nas automações, eu defino as regras fiscais e testo; a IA escreve boa parte do código. Uso <strong>Claude Code</strong> e <strong>Codex</strong> no dia a dia.</p>
-    <p>Moro em São Paulo e estudo <strong>Análise e Desenvolvimento de Sistemas</strong> na São Judas, com formatura em junho de 2027.</p>
+    <div class="historia" data-progresso>
+      <h2 class="ver">Sobre mim</h2>
+      <p>Comecei em 2022 como assistente administrativo em um escritório de contabilidade. Passei pelo fechamento contábil e hoje cuido da rotina fiscal de cerca de 90 clientes.</p>
+      <p>Nas automações, eu defino as regras fiscais e testo; a IA escreve boa parte do código. Uso <strong>Claude Code</strong> e <strong>Codex</strong> no dia a dia.</p>
+      <p>Moro em São Paulo e estudo <strong>Análise e Desenvolvimento de Sistemas</strong> na São Judas, com formatura em junho de 2027.</p>
+    </div>
+    <dl class="saberes ver">
+      <div><dt>Tecnologias</dt><dd>Python, SQL, PostgreSQL, APIs REST, Git, GitHub e testes automatizados</dd></div>
+      <div><dt>IA</dt><dd>Claude Code, Codex, prompts, requisitos e revisão do código gerado</dd></div>
+      <div><dt>Dados</dt><dd>Excel, Power Query e validação de dados</dd></div>
+      <div><dt>Fiscal</dt><dd>SPED, DCTF Web, EFD-Reinf e DIFAL, no Domínio, no Contmatic e no Nibo</dd></div>
+    </dl>
   </section>
 
   <section id="experiencia">
-    <h2>Minha experiência</h2>
-    <ol class="linha">
-      <li>
+    <h2 class="ver">Minha experiência</h2>
+    <div class="tempo">
+      <div class="linha" data-progresso aria-hidden="true"></div>
+      <ol>
+      <li class="ver">
         <div class="onde"><b>Siet Consultoria Empresarial</b><span>jun/2026 até hoje</span></div>
-        <div>
+        <div class="feito">
           <h3>Assistente de Contabilidade</h3>
           <ul>
-            <li>Criei com IA um script em Python que compara a planilha do cliente com os XML das notas fiscais e aponta notas ausentes, a mais ou salvas na pasta errada.</li>
-            <li>Criei outro para o diferencial de alíquota do ICMS (DIFAL), que era conferido à mão: ele extrai os valores dos XML e compara com o sistema do escritório.</li>
-            <li>Recomendei o Nibo, sistema de gestão financeira, fiz a configuração e treinei a equipe.</li>
-            <li>Cuido da rotina fiscal de clientes do Simples Nacional, Lucro Presumido e Lucro Real, da apuração à entrega de SPED e DCTF Web.</li>
+            <li>Desenvolvi scripts de automação em Python, com apoio de IA generativa, para processamento e leitura de arquivos XML de NF-e.</li>
+            <li>Implementei lógica de comparação entre dados fiscais de planilhas e documentos XML, identificando divergências, duplicidades e inconsistências.</li>
+            <li>Desenvolvi automação para conferência de DIFAL, realizando extração de dados dos documentos fiscais e comparação com informações do sistema contábil.</li>
+            <li>Realizei levantamento de requisitos, definição de regras de negócio, testes e validação funcional das soluções desenvolvidas.</li>
+            <li>Participei da implantação de sistema de gestão financeira, incluindo configuração, adequação de processos e treinamento de usuários.</li>
           </ul>
         </div>
       </li>
-      <li>
+      <li class="ver">
         <div class="onde"><b>Gol Contabilidade</b><span>mar/2025 a out/2026</span></div>
-        <div>
+        <div class="feito">
           <h3>Freelancer, remoto</h3>
           <ul>
             <li>Fiz o fechamento contábil de empresas do Simples Nacional no Sistema Domínio.</li>
@@ -159,9 +299,9 @@
           </ul>
         </div>
       </li>
-      <li>
+      <li class="ver">
         <div class="onde"><b>Gol Contabilidade</b><span>ago/2022 a dez/2024</span></div>
-        <div>
+        <div class="feito">
           <h3>Assistente Administrativo</h3>
           <ul>
             <li>Fiz a escrita fiscal e contábil no Sistema Domínio e conferi documentos fiscais dos clientes.</li>
@@ -169,15 +309,18 @@
           </ul>
         </div>
       </li>
-    </ol>
+      </ol>
+    </div>
   </section>
 </main>
 
 <footer id="contato">
-  <h2>Fale comigo</h2>
-  <p><a href="mailto:joaoofficial@icloud.com">joaoofficial@icloud.com</a></p>
+  <h2 class="ver">Fale comigo</h2>
+  <p class="email"><a href="mailto:joaoofficial@icloud.com">joaoofficial@icloud.com</a></p>
+  <button id="copiar" type="button" class="botao secundario">Copiar e-mail</button>
   <p><a href="https://www.linkedin.com/in/jota-v/">LinkedIn</a> <a href="https://github.com/Joao-Victor-SD-Oliveira">GitHub</a></p>
+  <p class="suave despedida" id="tchau">Obrigado pela visita.</p>
+  <div class="horizonte" aria-hidden="true"></div>
 </footer>
-<script src="script.js"></script>
 </body>
 </html>
